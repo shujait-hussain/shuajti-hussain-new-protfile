@@ -27,3 +27,14 @@ The homepage hero now uses the full workstation photograph in `assets/shujait-hu
 
 ## Contact email
 The contact section displays `Shujaithussain417@gmail.com` as a clickable `mailto:` link. The Send Email button opens the visitor's default email application with a project-enquiry subject. This depends on the visitor having an email app or mail handler configured.
+
+## Circular profile design
+The homepage profile photo is displayed in a circular crop with three compact RGB gradient rings (cyan, blue, violet, magenta and warm highlights). Keep the `assets` folder with the website files.
+
+
+## Gmail contact button
+The visible email address remains a clickable email link. The **Send Email** button opens Gmail's compose page in a new browser tab, addressed to `Shujaithussain417@gmail.com` with a project-enquiry subject. The visitor must be signed in to Gmail to send from their account. If Gmail is unavailable, they can still use the email address link with their configured mail application.
+
+
+## Contact button behavior
+The email address `Shujaithussain417@gmail.com` is displayed as plain text (not a hyperlink). The **Send Email** control is a semantic HTML button with a JavaScript click handler. Clicking it navigates to Gmail Compose with the recipient prefilled; visitors can enter their own subject and message. Visitors need to be signed in to Gmail. The Gmail web compose URL works in desktop and mobile browsers; opening the Gmail app depends on the visitor's device/app link settings.

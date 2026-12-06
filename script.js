@@ -22,3 +22,13 @@ document.querySelectorAll("[data-placeholder]").forEach((link) => {
     alert(`Add your real ${link.dataset.placeholder} profile URL in index.html.`);
   });
 });
+
+
+// Open Gmail Compose when the visitor clicks the Contact button.
+const sendEmailButton = document.getElementById("send-email-button");
+if (sendEmailButton) {
+  sendEmailButton.addEventListener("click", () => {
+    const gmailComposeUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=Shujaithussain417%40gmail.com";
+    window.location.assign(gmailComposeUrl);
+  });
+}

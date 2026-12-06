@@ -31,3 +31,86 @@
 .contact-email-label{margin:20px 0 16px;color:#aeb8d0}
 .contact-email-link{color:#d8ccff;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(139,92,246,.55);padding-bottom:3px}
 .contact-email-link:hover{color:#fff;border-color:#fff}
+
+/* Circular profile photo with three compact RGB gradient rings */
+.hero-art{
+  height:440px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:visible;
+}
+.profile-rings{
+  position:relative;
+  width:clamp(245px, 31vw, 330px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+}
+.profile-rings .rgb-ring{
+  position:absolute;
+  display:block;
+  border-radius:50%;
+  background:conic-gradient(
+    from 35deg,
+    rgb(0,220,255),
+    rgb(92,91,255),
+    rgb(220,65,255),
+    rgb(255,74,128),
+    rgb(255,190,75),
+    rgb(0,220,255)
+  );
+  z-index:0;
+}
+.profile-rings .ring-outer{
+  inset:0;
+  padding:3px;
+  opacity:.98;
+  filter:drop-shadow(0 0 10px rgba(0,190,255,.25));
+}
+.profile-rings .ring-middle{
+  inset:7px;
+  padding:3px;
+  opacity:.9;
+  transform:rotate(24deg);
+  background:conic-gradient(from 150deg,rgb(255,80,155),rgb(255,190,75),rgb(0,220,255),rgb(100,90,255),rgb(255,80,155));
+}
+.profile-rings .ring-inner{
+  inset:14px;
+  padding:3px;
+  opacity:.95;
+  transform:rotate(-18deg);
+  background:conic-gradient(from 240deg,rgb(0,225,190),rgb(0,160,255),rgb(150,75,255),rgb(255,75,150),rgb(0,225,190));
+}
+.profile-rings .rgb-ring::after{
+  content:"";
+  position:absolute;
+  inset:3px;
+  border-radius:50%;
+  background:#0b1020;
+}
+.profile-rings .hero-full-photo{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:calc(100% - 42px);
+  height:calc(100% - 42px);
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center 24%;
+  border:2px solid rgba(255,255,255,.16);
+  box-shadow:0 18px 55px rgba(0,0,0,.48);
+}
+@media(max-width:760px){
+  .hero-art{height:auto;min-height:0;margin:26px 0 18px}
+  .profile-rings{width:min(76vw,300px)}
+  .profile-rings .hero-full-photo{object-position:center 22%}
+}
+
+/* Make the semantic Contact button visually identical to the existing CTA link. */
+button.button-primary{
+  font:inherit;
+  cursor:pointer;
+  border:0;
+}
